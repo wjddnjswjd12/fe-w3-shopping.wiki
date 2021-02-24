@@ -57,6 +57,7 @@ then키워드=> 앞의 함수 실행이 끝나면 그 다음으로 할 일을 �
 
 현재상태(outline:red 흉측주의):
 
+![current](https://user-images.githubusercontent.com/71004200/109011855-b8d50c80-76f4-11eb-9f3f-fef65993f172.gif)
 
 
 

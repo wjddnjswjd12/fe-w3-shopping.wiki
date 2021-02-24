@@ -1,12 +1,5 @@
 
-## 로컬 json파일로 express를사용한 get request 보내기
-```Javascript
-let data={};
-app.get('/src/assets/data.json'.(req,res)=>{
-	console.log(res)
-	res.sendFile(path.join(__dirname,'/src/assets','data.json'));
-});
-```
+
 ## 라우팅이란
 * URI(경로) 및 특정한 HTTP 요청 메소드 (get, post)의 클라이언트 요청에 응답하는 방법을 결정
 * 각 라우트는 하나 이상의 핸들러 함수를 가질수있고, 라우트가 일치할 때 실행된다.

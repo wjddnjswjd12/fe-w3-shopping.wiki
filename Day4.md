@@ -158,6 +158,7 @@ carouselSlide.addEventListener("transitionend", function () {
 
 ```
 요기가 대망의 transitionend를 써본 코드인데...
+
 `if (carouselContents[counter].id === "lastClone")`
 이 코드의 의미는, 아까 위의 html에서 querySelectorAll로 불러온 슬라이드 노드리스트들이<br>
 carouselContents변수 안에 하나씩 담겨있고, 그걸 index로 접근한 것이다.
@@ -188,7 +189,73 @@ carouselSlide.style.transform = "translateX(" + -size * counter + "px)";
 여기로 돌아오게 하면 된다.<br>
 `counter = carouselContents.length - counter;`
 
-이거 말고 그냥 counter=1; 이라고 써도 된다.
+이거 말고 그냥 counter=1; 이라고 써도 됩니다.
+
+![car1](https://user-images.githubusercontent.com/71004200/109176171-e17b0600-77c9-11eb-8cc5-777597c5b5e0.gif)
+
+일단 이렇게 작동합니다. 이상태에서 overflow:hidden을 주면 
+
+![car2](https://user-images.githubusercontent.com/71004200/109176625-59493080-77ca-11eb-8ab3-d685a2a94397.gif)
+
+요로코롬 작동합니다!!!!
 
 
 
+#### 아까 설명하려던 버튼 이벤트쪽 코드
+```javascript
+//Button Listeners
+nextBtn.addEventListener("click", () => {
+  if (counter >= carouselContents.length - 1) return;
+  carouselSlide.style.transition = "transform 0.3s ease-in-out";
+  counter++;
+  carouselSlide.style.transform = "translateX(" + -size * counter + "px)";
+});
+
+prevBtn.addEventListener("click", () => {
+  if (counter <= 0) return;
+  carouselSlide.style.transition = "transform 0.3s ease-in-out";
+  counter--;
+  carouselSlide.style.transform = "translateX(" + -size * counter + "px)";
+});
+console.log(carouselContents.length);
+```
+여기서 만약 if 부분들을 주석처리하고 실행할때, transition이 0.3초만에 휙 움직이는 속도보다 사람의 클릭속도가 빠르면 왼쪽,오른쪽으로 무한이동한다..
+
+요로케...
+![car4](https://user-images.githubusercontent.com/71004200/109177360-0e7be880-77cb-11eb-8b45-cad592bb970d.gif)
+
+그래서 버튼클릭 이벤트로는 counter이 0이거나 0보다 작을때 아무것도 하지않고return하도록 조건을 걸어줘야한다.ㅠㅠ
+
+반대의 경우도 똑같은 로직으로 if문을 걸어주면 된다...
+
+# 신기한 CSS 요소
+
+![image](https://user-images.githubusercontent.com/71004200/109178023-c27d7380-77cb-11eb-89d3-34778ee25e77.png)
+
+슬라이드쪽 구현을 끝내고 아래에 더보기쪽 구현을 하던 중,<br>
+위 사진처럼 글씨가 정해진 width 이상 넘어가면 ...으로 뜨길래 어떻게하나 구글링해봤습니다
+```css
+.target { 
+display: inline-block; 
+width: 200px; 
+white-space: nowrap; 
+overflow: hidden; 
+text-overflow: ellipsis; 
+}
+```
+요로코롬 하면 됩니당..!
+
+###현재 진행 상황:
+
+![불태웠따](https://user-images.githubusercontent.com/71004200/109178849-a1695280-77cc-11eb-89a3-c3b98860da30.gif)
+
+뭔가 행복한데...모르겠다..뇌가...과부하온 느낌이다..
+
+그래도 오늘 하루 불태운 나 자신에게 짞짞짞짜까ㅉ까짞짞!!!하고 박수 백번 쳐주고싶다...ㅠㅠ
+
+
+***
+
+참고:
+[https://webdir.tistory.com/483](https://webdir.tistory.com/483)
+[https://www.youtube.com/watch?v=KcdBOoK3Pfw](https://www.youtube.com/watch?v=KcdBOoK3Pfw)

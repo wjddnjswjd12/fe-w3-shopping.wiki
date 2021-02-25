@@ -245,7 +245,7 @@ text-overflow: ellipsis;
 ```
 요로코롬 하면 됩니당..!
 
-###현재 진행 상황:
+### 현재 진행 상황:
 
 ![불태웠따](https://user-images.githubusercontent.com/71004200/109178849-a1695280-77cc-11eb-89a3-c3b98860da30.gif)
 
